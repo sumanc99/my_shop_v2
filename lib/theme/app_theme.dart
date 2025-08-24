@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 /// App color constants and alpha helper
 class AppColors {
-  static const Color primary = Color(0xFF3C3CFF);
+  static const Color primary = Color(0xFF0082E9);
   static const Color secondary = Colors.amber;
   static const Color lightBackground = Colors.white;
 

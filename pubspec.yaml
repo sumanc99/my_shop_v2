@@ -51,7 +51,7 @@ dependencies:
 # for splash icon
 flutter_native_splash:
   color: "#ffffff"  # Background color
-  image: assets/images/logo.png  # Your 1024x1024 splash logo
+  image: assets/images/concept.png  # Your 1024x1024 splash logo
   android: true
   ios: true
 

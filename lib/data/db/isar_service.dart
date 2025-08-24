@@ -75,4 +75,13 @@ class IsarService {
     
   }
   
+
+  // check if user is not new 
+  Future<bool> hasTeacher() async {
+    if (_isar == null) {
+      await openIsar(); // ensures it's ready
+    }
+    final count = await _isar!.users.count();
+    return count > 0;
+  }
 }
