@@ -1,5 +1,6 @@
 import 'package:isar/isar.dart';
-import 'package:my_shop_v2/data/db/isar_schemas.dart';
+import 'package:my_shop_v2/data/models/shop_details.dart';
+import 'package:my_shop_v2/data/models/users.dart';
 
 class ShopUserRepository{
    // db connection and functions simple interface

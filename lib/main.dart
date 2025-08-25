@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:my_shop_v2/views/screens/home_screen.dart';
+import 'package:my_shop_v2/views/screens/inventory_screen.dart';
 import 'package:my_shop_v2/views/screens/login_screen.dart';
 import 'package:my_shop_v2/views/screens/not_found_screen.dart';
 import 'package:my_shop_v2/views/screens/registration_screen.dart';
@@ -71,11 +72,14 @@ class MyApp extends StatelessWidget {
               builder: (context)=> NotFoundScreen(routeName: settings.name),
            );
         },
-        initialRoute: hasTeacher ? '/login' : '/register',
+        // initialRoute: hasTeacher ? '/login' : '/register',
+        initialRoute: '/home',
         routes: {
           '/register': (context) => const RegistrationScreen(),
           '/login': (context) => const LoginScreen(),
           '/home': (context) => const HomeScreen(),
+          '/inventory': (context) => const InventoryScreen(),
+          // '/selectInventory': (context) => const SelectInventoryScreen(),
         },
       ),
     );

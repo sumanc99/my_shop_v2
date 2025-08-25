@@ -98,71 +98,10 @@ class _LoginScreenState extends State<LoginScreen> {
                 )
                         
                 ],
-                // Shop name input field
-                // SizedBox(
-                //   width: 400.w, // Constrain width for better centering
-                //   child: InputField(
-                //     labelText: "Shop Name",
-                //     hintText: "",
-                //     controller: _shopNameController,
-                //     validator: Validators.shopName,
-                //     enabled: false,
-                //   ),
-                // ),
-                // SizedBox(height: AppSpacing.xl.h),
-            
-                // // Password input field
-                // SizedBox(
-                //   width: 400.w, // Constrain width for better centering
-                //   child: InputField(
-                //     labelText: "Password",
-                //     hintText: "*********",
-                //     obscureText: true,
-                //     keyboardType: TextInputType.visiblePassword,
-                //     controller: _passwordController,
-                //     validator: Validators.password,
-                //   ),
-                // ),
+                
                 SizedBox(height: AppSpacing.xl.h),
             
-                // // Continue Button
-                // SizedBox(
-                //   width: 400.w, // Constrain width for better centering
-                //   child: ElevatedButton(
-                //     onPressed: () async{
-                //       if(_formKey.currentState!.validate()){
-                        
-                //         if (user != null){
-                //             final check = PasswordEncrypt.reHashedPassword(
-                //             password: _passwordController.text.trim(), 
-                //             hashedPassword: user.password);
-            
-                //           if(check){
-                //              Navigator.pushReplacementNamed(context,"/login_auth");
-                            
-                //           }else{
-                //             ScaffoldMessenger.of(context).showSnackBar(
-                //               SnackBar(
-                //                 content: Text('Invalid Password'),
-                //                 backgroundColor: colorScheme.error,
-                //               ),
-                //             );
-                //           }
-                //         }
-            
-                //       }
-                      
-                      
-                //     },
-                //     child: Text(
-                //       'Login',
-                //       style: textTheme.labelLarge!.copyWith(
-                //         color: colorScheme.onPrimary,
-                //         fontSize: 18.sp,
-                //       ),
-                //     ),
-                //   ),
-                // ),
+                
               ],
             ),
           ),

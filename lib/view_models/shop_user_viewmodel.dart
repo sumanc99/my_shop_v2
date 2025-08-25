@@ -1,6 +1,7 @@
 
 import 'package:flutter/material.dart';
-import 'package:my_shop_v2/data/db/isar_schemas.dart';
+import 'package:my_shop_v2/data/models/shop_details.dart';
+// import 'package:my_shop_v2/data/db/isar_schemas.dart';
 import 'package:my_shop_v2/data/models/users.dart';
 import 'package:my_shop_v2/data/repositories/shop_user_repo.dart';
 import 'package:my_shop_v2/utils/password_encrypt.dart';
@@ -8,7 +9,7 @@ import 'package:uuid/uuid.dart';
 
 class ShopUserViewmodel extends ChangeNotifier{
 
-  late ShopUserRepository _repo;
+  final ShopUserRepository _repo;
 
   ShopUserViewmodel({required ShopUserRepository repo}): _repo = repo;
 

@@ -1,6 +1,7 @@
   import 'package:flutter/material.dart';
   import 'package:flutter_screenutil/flutter_screenutil.dart';
-  import 'package:my_shop_v2/theme/app_theme.dart'; 
+  import 'package:my_shop_v2/theme/app_theme.dart';
+import 'package:my_shop_v2/views/widgets/app_bar.dart'; 
 
   class HomeScreen extends StatelessWidget {
     const HomeScreen({super.key});
@@ -24,22 +25,9 @@
 
       return Scaffold(
         backgroundColor: theme.scaffoldBackgroundColor,
-        appBar: AppBar(
-          title: Text(
-            'My Shop',
-            style: theme.textTheme.titleLarge?.copyWith(
-              fontWeight: FontWeight.bold,
-              color: Colors.black87,
-              fontSize: 29.sp,
-            ),
-          ),
-          centerTitle:false,
-          backgroundColor: theme.scaffoldBackgroundColor,
-          elevation: 0,
-          scrolledUnderElevation: 0, 
-          surfaceTintColor: Colors.transparent,
-        
-        ),
+        appBar: AppHeader(
+                title: 'My Shop',
+              ),
         body: SafeArea(
           child: SingleChildScrollView(
             padding: EdgeInsets.symmetric(
@@ -124,8 +112,8 @@
                   label,
                   textAlign: TextAlign.center,
                   style: theme.textTheme.titleLarge?.copyWith(
-                    fontWeight: FontWeight.w600, // Slightly less bold than displayLarge for labels
-                    // Color inherited from theme.textTheme
+                    fontWeight: FontWeight.w600,
+                    fontSize: 20.sp,
                   ),
                 ),
               ],

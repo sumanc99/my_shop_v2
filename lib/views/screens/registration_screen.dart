@@ -170,52 +170,7 @@ final _confirmPasswordController = TextEditingController();
                 },
               )
             ]
-          // ElevatedButton(
-          //   onPressed: () async{
-          //     if (_formKey.currentState!.validate()) {
-          //         // Form is valid, proceed with submission
-
-          //         // var uuid = Uuid();
-          //         // final shopId = uuid.v4();
-
-          //         // final fullname = _fullNameController.text.trim().toLowerCase();
-          //         // final phone = _phoneNumberController.text;
-          //         // final password = PasswordEncrypt.hashedPassword(
-          //         //   password: _passwordController.text);
-
-          //         // final shopName = _shopNameController.text.trim().toLowerCase();
-          //         // final shopAddress = _shopAddressController.text.trim().toLowerCase();
-          //         // final shopType = _selectedBusinessType;
-                  
-                  
-
-                
-
-          //         // Navigator.pushReplacementNamed(context,"/login",);
-
-               
-
-
-                  
-          //       } else {
-          //         // Form is invalid, show error message
-          //         // ScaffoldMessenger.of(context).showSnackBar(
-          //         //   SnackBar(
-          //         //     content: Text('Please fix the errors in the form'),
-          //         //     backgroundColor: colorScheme.error,
-          //         //   ),
-          //         // );
-          //       }
-          //     },
-          //   // // The button style is entirely managed by ElevatedButtonThemeData in AppTheme
-          //   // child: Text(
-          //   //   'Continue',
-          //   //   style: textTheme.labelLarge!.copyWith(
-          //   //     color: colorScheme.onPrimary, // Ensure text color is white as per button style
-          //   //     fontSize: 18.sp, // Scaled font size
-          //   //   ),
-          //   // ),
-          // ),
+          
          ],
             ),
           ),
