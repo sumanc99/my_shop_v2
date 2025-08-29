@@ -80,6 +80,7 @@ class SaleReceiptScreen extends StatelessWidget {
                   fontWeight: FontWeight.bold,
                   color: Colors.black87,
                   fontSize: 20.sp,
+                  overflow: TextOverflow.ellipsis
                 ),
                 textAlign: TextAlign.center,
               ),
@@ -90,7 +91,8 @@ class SaleReceiptScreen extends StatelessWidget {
                 viewModel.shopDetail!.shopAddress.toUpperCase(),
                 style: theme.textTheme.bodyLarge?.copyWith(
                   color: Colors.black54,
-                  fontSize: 16.sp
+                  fontSize: 16.sp,
+                  overflow: TextOverflow.ellipsis
                 ),
                 textAlign: TextAlign.center,
               ),

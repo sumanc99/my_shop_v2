@@ -308,4 +308,48 @@ class InventoryRepository {
       debugPrint('Error adding shop item: $e');
     }
   }
+
+  Future<List<Sale>> getSalesForDate(DateTime date) async {
+      try {
+
+        // restting the time part of the DateTime object 
+        final start = DateTime(date.year, date.month, date.day);
+        // creating the end of the day
+        final end = start.add(const Duration(days: 1));
+
+        return await isar.sales
+            .filter()
+            .createdAtBetween(start, end)
+            .returnStatusIsNull()
+            .findAll();
+      }catch(e){
+        debugPrint('Error Getting Sales by Date: $e');
+        return [];
+      }
+    }
+   Future<List<Sale>> getSales() async {
+      try {
+
+        return await isar.sales
+            .filter()
+            .returnStatusIsNull()
+            .findAll();
+        
+      }catch(e){
+        debugPrint('Error Getting All Sales: $e');
+        return [];
+      }
+    }
+  Future<List<Sale>> getSalesById(String saleId) async {
+      try {
+        return isar.sales.where()
+                          .filter()
+                          .returnStatusIsNull()
+                          .saleIdEqualTo(saleId)
+                          .findAll();
+      } catch (e) {
+        debugPrint('Error fetching sale by ID: $e');
+        return [];
+      }
+  }
 }

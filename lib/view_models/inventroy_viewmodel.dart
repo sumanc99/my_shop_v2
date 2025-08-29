@@ -1,11 +1,14 @@
 import 'dart:math';
 
 import 'package:flutter/widgets.dart';
+import 'package:intl/intl.dart';
 import 'package:my_shop_v2/data/models/debtors.dart';
 import 'package:my_shop_v2/data/models/debts.dart';
 import 'package:my_shop_v2/data/models/deposits.dart';
 // import 'package:my_shop_v2/data/models/item_variation.dart';
 import 'package:my_shop_v2/data/models/inventory.dart';
+import 'package:my_shop_v2/data/models/sale_history.dart';
+import 'package:my_shop_v2/data/models/sale_summary.dart';
 import 'package:my_shop_v2/data/models/sales.dart';
 import 'package:my_shop_v2/data/models/shop_details.dart';
 import 'package:my_shop_v2/data/repositories/inventory_repo.dart';
@@ -24,6 +27,15 @@ class InventroyViewmodel extends ChangeNotifier{
   List<Sale> _saleItems = [];
 
   ShopDetail? _shopDetail;
+
+  List<SaleSummary> _salesSummary= [];
+  List<SaleSummary> get salesSummary => _salesSummary;  
+
+  List<SaleHistory> _salesHistory = [];
+  List<SaleHistory> get salesHistory => _salesHistory;  
+  
+  // List<Sale> _sale = [];
+  // List<Sale> get sale => _sale;
 
   // hold current sale for receipt screen
   List<Sale> _receiptsaleItems = [];
@@ -59,9 +71,19 @@ class InventroyViewmodel extends ChangeNotifier{
      final listOfDebtors = await _repo.loadDebtors();
 
      final details = await _repo.loadShopdetails();
+     final summary = await getTodaysRecord();
+
+     final history = await getAllSalesRecord();
 
      if(details !=null){
       _setShopDetail(details);
+     }
+
+     if(summary.isNotEmpty){
+       _salesSummary = summary;
+     }
+     if(history.isNotEmpty){
+       _salesHistory = history;
      }
 
      if(items != null){
@@ -1191,5 +1213,85 @@ Future<bool> saveOldUserCreditSales({
   return false;
 }
 
+Future<List<SaleSummary>> getTodaysRecord()async{
+
+  final date = DateTime.now();
+  List<SaleSummary> salesSummary= [];
+
+  final sales = await _repo.getSalesForDate(date);
+
+  for(final sale in sales){
+
+   final saleExistList = salesSummary
+    .where((item) => item.saleId == sale.saleId)
+    .toList();
+
+    if(saleExistList.isNotEmpty){
+      saleExistList[0].totalAmount += sale.totalAmount;
+    }else{
+      final saleSummary = SaleSummary(
+        saleId: sale.saleId, 
+        totalAmount: sale.totalAmount,
+         date: sale.createdAt
+      );
+      salesSummary.add(saleSummary);
+    }
+
+  }
   
+  return salesSummary;
+}
+
+Future<List<Sale>> getSalesById(String saleId)async{
+
+  final sales =  await _repo.getSalesById(saleId);
+
+  return sales;
+  
+}
+
+String _getDate(DateTime date){
+
+    String formatedValue = DateFormat('dd-MM-yyyy').format(date);
+
+    return formatedValue; 
+
+    
+    
+}
+
+Future<List<SaleHistory>> getAllSalesRecord()async{
+
+  final sales = await _repo.getSales();
+  
+  List<SaleHistory> salesHistory = [];
+
+  for(final sale in sales){
+
+   final saleExistList = salesHistory
+    .where((item) => _getDate(item.date) == _getDate(sale.createdAt))
+    .toList();
+
+    if(saleExistList.isNotEmpty){
+      saleExistList[0].dateSaleTotal += sale.totalAmount;
+    }else{
+      final history = SaleHistory(
+        date:sale.createdAt,
+        dateSaleTotal: sale.totalAmount
+      );
+      salesHistory.add(history);
+    }
+
+  }
+  return salesHistory;
+
+}
+
+Future<List<Sale>> getTodaysSalesOverview()async{
+
+  final date = DateTime.now();
+  final sales = await _repo.getSalesForDate(date);
+
+  return sales;
+}
 }

@@ -1,9 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:intl/intl.dart';
+import 'package:my_shop_v2/data/models/sale_summary.dart';
+import 'package:my_shop_v2/data/models/sales.dart';
 import 'package:my_shop_v2/theme/app_theme.dart';
+import 'package:my_shop_v2/utils/format_currency.dart';
 import 'package:my_shop_v2/view_models/inventroy_viewmodel.dart';
+import 'package:my_shop_v2/views/screens/receipt.dart';
 import 'package:my_shop_v2/views/widgets/app_bar.dart';
 import 'package:my_shop_v2/views/widgets/app_text.dart';
+import 'package:my_shop_v2/views/widgets/day_sales_overview.dart';
 // import 'package:my_shop_v1/utils/format_currency.dart';
 // import 'package:my_shop_v1/widgets/inventory_product_card.dart';
 // import 'package:my_shop_v1/widgets/inventory_product_overview_dialog.dart';
@@ -19,11 +25,31 @@ class DailyRecordScreen extends StatefulWidget {
 
 class _DailyRecordScreenState extends State<DailyRecordScreen> {
 
- 
- @override
-  void initState(){
-    super.initState();
+ String _getSaleTime(DateTime date){
+
+    String formattedTime = DateFormat('hh:mm:ss a').format(date);
+
+    return formattedTime; // e.g. 08:45 PM
+
+    
+    
   }
+
+  // String _getSaleDayNameAndYear(DateTime date){
+
+  //   String formatedValue = DateFormat('EEEE, yyyy').format(date);
+
+  //   return formatedValue; 
+
+    
+    
+  // }
+
+@override
+void initState() {
+  super.initState();
+  context.read<InventroyViewmodel>().init();
+}
 
   @override
   void dispose() {
@@ -35,18 +61,22 @@ class _DailyRecordScreenState extends State<DailyRecordScreen> {
 
 
  
+  void _showSaleOverview(BuildContext context,{
+  required List<Sale> sales,
+  }) {
+    showDialog(
+      context: context,
+      barrierDismissible: false,
+      builder: (BuildContext context) {
+        return DaySalesOverview(
+          sales: sales,
+        );
+      },
+    );
+  }
 
 
 
-  // void _showInventoryOverview(BuildContext context) {
-  //   showDialog(
-  //     context: context,
-  //     barrierDismissible: false,
-  //     builder: (BuildContext context) {
-  //       return  TotalInventoryOverview();
-  //     },
-  //   );
-  // }
   @override
   Widget build(BuildContext context) {
 
@@ -54,7 +84,7 @@ class _DailyRecordScreenState extends State<DailyRecordScreen> {
 
     final viewModel = context.watch<InventroyViewmodel>();
 
-    
+    final List<SaleSummary> salesSummary = viewModel.salesSummary.reversed.toList();
 
 
     return Scaffold(
@@ -70,26 +100,65 @@ class _DailyRecordScreenState extends State<DailyRecordScreen> {
         child: Column(
           children: [
             SizedBox(height: AppSpacing.md.h),
-        
-            // ✅ shrinkWrap + NeverScrollableScrollPhysics
-            ListView.builder(
-              itemCount: 4,
-              shrinkWrap: true,
-              physics: const NeverScrollableScrollPhysics(),
-              itemBuilder: (context, index) {
-                return _buildCard(
-                  context,
-                  itemNameAndLabel: "Name $index",
-                );
-              },
-            ),
+
+            if(salesSummary.isNotEmpty)...[
+
+              ListView.builder(
+                itemCount: salesSummary.length,
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                itemBuilder: (context, index) {
+                  final sale = salesSummary[index];
+                  return InkWell(
+                    onTap: ()async{
+                       final shopName = viewModel.shopDetail!.shopName;
+                       final shopAddress = viewModel.shopDetail!.shopAddress;
+                       final sales = await viewModel.getSalesById(sale.saleId);
+                       Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (_) => ReceiptScreen(
+                                sales: sales,
+                                shopName: shopName,
+                                shopAddress: shopAddress,
+                              ),
+                            ),
+                        );
+                    },
+                    child: _buildCard(
+                      context,
+                      saleId: sale.saleId,
+                      time: _getSaleTime(sale.date),
+                      total: sale.totalAmount,
+                    ),
+                  );
+                },
+              ),
+            ]else ...[
+              Center(
+                child: AppText(
+                  text:"No Record is found".toUpperCase(), 
+                  style: theme.textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.w500,
+                    overflow:TextOverflow.ellipsis,
+                    color: Colors.black54,
+                  ),
+                  fontSize: 15,
+                ),
+              ),
+            ],
           ],
         ),
       ),
     ),
   ),
   floatingActionButton: FloatingActionButton(
-    onPressed: () {},
+    onPressed: () async{
+      final sales = await viewModel.getTodaysSalesOverview();
+
+      _showSaleOverview(context,sales: sales);
+
+    },
     backgroundColor: theme.primaryColor,
     child: Icon(Icons.account_balance, size: 30.sp),
   ),
@@ -99,12 +168,9 @@ class _DailyRecordScreenState extends State<DailyRecordScreen> {
 }
 
 Widget _buildCard(context,{
-  required String itemNameAndLabel,
-  // required String description,
-  // required double qty,
-  // required double price,
-  // required double discount,
-  // required double total,
+  required String saleId,
+  required String time,
+  required double total,
 }) {
   final ThemeData theme = Theme.of(context);
   return 
@@ -121,19 +187,20 @@ Widget _buildCard(context,{
         vertical: AppSpacing.md.h,
       ),
       child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               AppText(
-                text:"SaleId: $itemNameAndLabel".toUpperCase(), 
+                text:"Sale ID: $saleId", 
                 style: theme.textTheme.titleMedium?.copyWith(
                   fontWeight: FontWeight.w600,
                   overflow:TextOverflow.ellipsis,
                 )
               ),
               AppText(
-                text:"Time: $itemNameAndLabel".toUpperCase(), 
+                text:"Time: $time".toUpperCase(), 
                 style: theme.textTheme.titleMedium?.copyWith(
                   fontWeight: FontWeight.w500,
                   overflow:TextOverflow.ellipsis,
@@ -142,7 +209,7 @@ Widget _buildCard(context,{
                 fontSize: 15,
               ),
               AppText(
-                text:"Total: 500,000,000".toUpperCase(), 
+                text:"Total: ${formatNumber((total))}".toUpperCase(), 
                 style: theme.textTheme.titleMedium?.copyWith(
                   fontWeight: FontWeight.w500,
                   overflow:TextOverflow.ellipsis,
@@ -151,6 +218,11 @@ Widget _buildCard(context,{
                 fontSize: 15,
               ),
             ]
+          ),
+          Icon(
+            Icons.arrow_forward_ios,
+            color: Colors.grey[600],
+            size: 20.sp,
           ),
         ],
       ),

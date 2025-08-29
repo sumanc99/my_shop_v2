@@ -10,6 +10,7 @@ import 'package:my_shop_v2/views/screens/inventory_screen.dart';
 import 'package:my_shop_v2/views/screens/login_screen.dart';
 import 'package:my_shop_v2/views/screens/not_found_screen.dart';
 import 'package:my_shop_v2/views/screens/registration_screen.dart';
+import 'package:my_shop_v2/views/screens/sale_history_screen.dart';
 import 'package:my_shop_v2/views/screens/sale_receipt_screen.dart';
 import 'package:my_shop_v2/views/screens/sale_screen.dart';
 import 'package:provider/provider.dart';
@@ -75,8 +76,8 @@ class MyApp extends StatelessWidget {
               builder: (context)=> NotFoundScreen(routeName: settings.name),
            );
         },
-        // initialRoute: hasTeacher ? '/login' : '/register',
-        initialRoute: '/home',
+        initialRoute: hasUser ? '/login' : '/register',
+        // initialRoute: '/home',
         routes: {
           '/register': (context) => const RegistrationScreen(),
           '/login': (context) => const LoginScreen(),
@@ -85,6 +86,7 @@ class MyApp extends StatelessWidget {
           '/sales': (context) => const SaleScreen(),
           '/salereceipt': (context) => const SaleReceiptScreen(),
           '/dailyrecord': (context) => const DailyRecordScreen(),
+          '/salehistory': (context) => const SaleHistoryScreen(),
           // '/selectInventory': (context) => const SelectInventoryScreen(),
         },
       ),
