@@ -25,6 +25,7 @@ class AppText extends StatelessWidget {
         fontSize: fontSize?.sp ?? 16.sp,
       ),
       textAlign: textAlign,
+      // overflow: TextOverflow.ellipsis,
     );
   }
 }

@@ -1,6 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:isar/isar.dart';
+import 'package:my_shop_v2/data/models/debtors.dart';
+import 'package:my_shop_v2/data/models/debts.dart';
+import 'package:my_shop_v2/data/models/deposits.dart';
 import 'package:my_shop_v2/data/models/inventory.dart';
+import 'package:my_shop_v2/data/models/sales.dart';
+import 'package:my_shop_v2/data/models/shop_details.dart';
 // import 'package:my_shop_v2/data/models/item_variation.dart';
 
 class InventoryRepository {
@@ -31,7 +36,7 @@ class InventoryRepository {
   }
 
 
-   Future<void> addItem({required Inventory item}) async{
+  Future<void> addItem({required Inventory item}) async{
 
     try{
       await isar.writeTxn(()async{
@@ -54,6 +59,27 @@ class InventoryRepository {
     }
    }
 
+   Future<List<Debtor>> loadDebtors() async {
+    try {
+
+      List<Debtor> debtors = await isar.debtors.where().findAll();
+      return debtors;
+    } catch (e) {
+      debugPrint('Error loading debtors: $e');
+      return [];
+    }
+   }
+
+  Future<ShopDetail?> loadShopdetails() async {
+    try {
+
+      ShopDetail? shopDetail = await isar.shopDetails.where().findFirst();
+      return shopDetail;
+    } catch (e) {
+      debugPrint('Error loading ShopDetails: $e');
+      return null;
+    }
+   }
 
 
    Future<void> updateItem({
@@ -190,6 +216,96 @@ class InventoryRepository {
 
     }catch(e){
       debugPrint('Error Updating Item: $e');
+    }
+  }
+
+
+  
+   Future<void> saveSales({required List<Sale> items}) async{
+
+    try{
+      List<Inventory> itemsToUpdate = [];
+
+      for (Sale item in items) {
+
+            final value = await isar.inventorys
+                            .where()
+                            .itemIdEqualTo(item.itemId)
+                            .findFirst();
+
+          if(item.unitType == 'packs'){
+
+            final double newCount = value!.packCount! - item.quantity; 
+
+            value.packCount = newCount;
+
+            itemsToUpdate.add(value);
+          }
+          if(item.unitType == 'pieces'){
+
+            final double newCount = value!.piecesCount! - item.quantity; 
+
+            value.piecesCount = newCount;
+
+            itemsToUpdate.add(value);
+          }
+      }
+
+      await isar.writeTxn(()async{
+        await isar.inventorys.putAll(itemsToUpdate);
+      });
+
+      await isar.writeTxn(()async{
+        await isar.sales.putAll(items);
+      });
+
+    }catch(e){
+      debugPrint('Error saving items: $e');
+    }
+  }
+
+
+  Future<void> addNewDebtor({
+    required Debtor debtor,
+    required Debt debt,
+    Deposit? deposit,
+  }) async{
+
+    try{
+      await isar.writeTxn(()async{
+        if(deposit != null){
+          await isar.debtors.put(debtor);
+          await isar.deposits.put(deposit);
+          await isar.debts.put(debt);
+        }else{
+          await isar.debtors.put(debtor);
+          await isar.debts.put(debt);
+
+        }
+      });
+    }catch(e){
+      debugPrint('Error adding shop item: $e');
+    }
+  }
+  
+  
+  Future<void> addNewDebt({
+    required Debt debt,
+    Deposit? deposit,
+  }) async{
+
+    try{
+      await isar.writeTxn(()async{
+        if(deposit != null){
+          await isar.deposits.put(deposit);
+          await isar.debts.put(debt);
+        }else{
+          await isar.debts.put(debt);
+
+        }
+      });
+    }catch(e){
+      debugPrint('Error adding shop item: $e');
     }
   }
 }

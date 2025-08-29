@@ -13,7 +13,7 @@ import 'package:my_shop_v2/views/widgets/app_bar.dart';
 
       // Define the list of menu items for the grid
       final List<Map<String, dynamic>> menuItems = [
-        {'icon': Icons.shopping_cart, 'label': 'Sales', "route":"/sale"},
+        {'icon': Icons.shopping_cart, 'label': 'Sales', "route":"/sales"},
         {'icon': Icons.inventory_2, 'label': 'Inventory', "route":"/inventory"},
         {'icon': Icons.list_alt, 'label': 'Daily Record', "route":"/dailyrecord"},
         {'icon': Icons.history, 'label': 'Sales History', "route":"/salehistory"},

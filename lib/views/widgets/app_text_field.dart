@@ -12,6 +12,9 @@ class AppTextField extends StatelessWidget {
   final String? initialValue;
   final List<TextInputFormatter>? inputFormatters;
 
+  final bool centerText;
+  final TextStyle? textStyle; 
+
   const AppTextField({
     super.key,
     required this.controller,
@@ -22,7 +25,9 @@ class AppTextField extends StatelessWidget {
     this.keyboardType = TextInputType.text,
     this.enabled = true,
     this.initialValue,
-    this.inputFormatters
+    this.inputFormatters,
+    this.centerText = false,
+    this.textStyle,
   });
 
   @override
@@ -32,6 +37,7 @@ class AppTextField extends StatelessWidget {
       controller.text = initialValue!;
     }
     return TextField(
+      style: textStyle ?? Theme.of(context).textTheme.bodyLarge,
       controller: controller,
       decoration: InputDecoration(
         labelText: labelText,
@@ -42,6 +48,9 @@ class AppTextField extends StatelessWidget {
       keyboardType: keyboardType,
       onChanged: onChanged,
       inputFormatters: inputFormatters,
+      
+      textAlign: centerText ? TextAlign.center : TextAlign.start,
+
     );
   }
 }

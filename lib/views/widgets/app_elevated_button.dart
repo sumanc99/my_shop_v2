@@ -7,6 +7,7 @@ class AppElevatedButton extends StatelessWidget {
   final VoidCallback? onPressed;
   final double? fontSize;
   final Color? textColor;
+  final bool? outlined; 
 
   const AppElevatedButton({
     super.key,
@@ -14,6 +15,7 @@ class AppElevatedButton extends StatelessWidget {
     required this.onPressed,
     this.fontSize,
     this.textColor,
+    this.outlined,
   });
 
   @override

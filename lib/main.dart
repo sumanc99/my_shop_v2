@@ -4,11 +4,14 @@ import 'package:my_shop_v2/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:my_shop_v2/views/screens/daily_record_screen.dart';
 import 'package:my_shop_v2/views/screens/home_screen.dart';
 import 'package:my_shop_v2/views/screens/inventory_screen.dart';
 import 'package:my_shop_v2/views/screens/login_screen.dart';
 import 'package:my_shop_v2/views/screens/not_found_screen.dart';
 import 'package:my_shop_v2/views/screens/registration_screen.dart';
+import 'package:my_shop_v2/views/screens/sale_receipt_screen.dart';
+import 'package:my_shop_v2/views/screens/sale_screen.dart';
 import 'package:provider/provider.dart';
 
 void main() async{
@@ -30,13 +33,13 @@ void main() async{
     ),
   );
   // check if teacher already registered
-  final hasTeacher = await isarService.hasTeacher();
+  final hasUser = await isarService.hasUser();
 
   runApp(
     MultiProvider(
       providers: providers(isarService),
       child:  MyApp(
-        hasTeacher: hasTeacher,
+        hasUser: hasUser,
         isarService: isarService,
         )
       ),
@@ -46,11 +49,11 @@ void main() async{
 
 class MyApp extends StatelessWidget {
 
-  final bool hasTeacher;
+  final bool hasUser;
   final IsarService isarService;
 
   const MyApp({super.key, 
-    required this.hasTeacher,
+    required this.hasUser,
     required this.isarService,
   });
 
@@ -79,6 +82,9 @@ class MyApp extends StatelessWidget {
           '/login': (context) => const LoginScreen(),
           '/home': (context) => const HomeScreen(),
           '/inventory': (context) => const InventoryScreen(),
+          '/sales': (context) => const SaleScreen(),
+          '/salereceipt': (context) => const SaleReceiptScreen(),
+          '/dailyrecord': (context) => const DailyRecordScreen(),
           // '/selectInventory': (context) => const SelectInventoryScreen(),
         },
       ),

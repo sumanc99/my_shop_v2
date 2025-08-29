@@ -27,145 +27,6 @@ class InventoryScreen extends StatefulWidget {
 
 class _InventoryScreenState extends State<InventoryScreen> {
 
-//   void _showDaySaleSummary(BuildContext context,{
-//      required List<Inventory> inventories,
-//   }){
-//     final ThemeData theme = Theme.of(context);
-//     final double totalPiecesValue = _totalPiecesValue(inventories: inventories);
-//     final double totalPacksValue = _totalPacksValue(inventories: inventories);
-//       showDialog(
-//         barrierDismissible: false,
-//         context: context,
-//         builder: (BuildContext context) {
-//             return Padding(
-//               padding: EdgeInsets.all(16.0.w),
-//               child: AlertDialog(
-//                 title: Row(
-//                   children: [
-//                     Flexible(child: Text("Total Inventory Value",
-//                       style: theme.elevatedButtonTheme.style?.textStyle?.resolve({})?.copyWith(
-//                         fontSize: 25.sp,
-//                         color: Colors.black87,
-//                       ),
-//                     )),
-//                   ],
-//                 ),
-//                 content: Column(
-//                   mainAxisSize: MainAxisSize.min, 
-//                   crossAxisAlignment: CrossAxisAlignment.start,
-//                   children: [
-//                     Row(
-//                     children: [
-//                       Flexible(
-//                         child: Text(
-//                           'Pieces: ${formatNumber(totalPiecesValue)}',
-//                           style: theme.elevatedButtonTheme.style?.textStyle?.resolve({})?.copyWith(
-//                             fontWeight: FontWeight.w500,
-//                             fontSize: 23.sp,
-//                             color: Colors.black87,
-//                           ),
-//                         ),
-//                       ),
-//                     ],
-//                   ),
-//                   SizedBox(height: 12.h),
-//                   Row(
-//                     children: [
-//                       Flexible(
-//                         child: Text(
-//                           'Packs: ${formatNumber(totalPacksValue)}',
-//                           style: theme.elevatedButtonTheme.style?.textStyle?.resolve({})?.copyWith(
-//                             fontWeight: FontWeight.w500,
-//                             fontSize: 23.sp,
-//                             color: Colors.black87,
-//                           ),
-//                         ),
-//                       ),
-//                     ],
-//                   ),
-//                   SizedBox(height: 12.h),
-//                   Row(
-//                     children: [
-//                       Flexible(
-//                         child: Text(
-//                           'Total: ${formatNumber(totalPiecesValue + totalPacksValue)}',
-//                           style: theme.elevatedButtonTheme.style?.textStyle?.resolve({})?.copyWith(
-//                             fontWeight: FontWeight.w600,
-//                             fontSize: 23.sp,
-//                             color: Colors.black87,
-//                           ),
-//                         ),
-//                       ),
-//                     ],
-//                   ),
-//                   ],
-//                 ),
-
-//                 actions: [
-//                   Row(
-//                   mainAxisAlignment: MainAxisAlignment.end,
-//                   children: [
-//                     TextButton(
-//                       onPressed: () {
-//                         Navigator.pop(context);
-//                       },
-//                       child: const Text('Close'),
-//                     ),
-//                   ],
-//                 ),
-//               ],
-                
-//               )
-//             );
-//         }
-//       );
-//   }
-
-//  double _totalPacksValue({
-//     required List<Inventory> inventories,
-//   }){
-  
-//   /// Separate packs 
-// final packs = inventories.where((item) => item.packCount !=0 && item.packCount !=null).toList();
-
-// /// Calculate totals
-// final totalPacksValue = packs.fold<double>(
-//   0,
-//   (sum, item) {
-//     final price = item.packPrice;
-//     final count = item.packCount;
-//     return sum +   (price! * count!);
-//   },
-// );
-
-
-
-// return totalPacksValue;
-
-      
-// }
-
-// double _totalPiecesValue({
-//     required List<Inventory> inventories,
-// }){
-  
-//   /// Separate  pieces
-// final pieces = inventories.where((item) => item.piecesCount! !=0 && item.piecesCount !=null).toList();
-
-// // calculate totals
-// final totalPiecesValue = pieces.fold<double>(
-//   0,
-//   (sum, item) {
-//     final price = item.piecePrice;
-//     final count = item.piecesCount;
-//     return sum +  (price! * count!);
-//   },
-// );
-
-//  return totalPiecesValue;
-
-      
-// }
   // controller for search bar
   final TextEditingController _searchController = TextEditingController();
   String _searchQuery = '';
@@ -199,6 +60,7 @@ class _InventoryScreenState extends State<InventoryScreen> {
   }) {
     showDialog(
       context: context,
+      barrierDismissible: false,
       builder: (BuildContext context) {
         return TapProductOverview(
           product: item,
@@ -220,6 +82,7 @@ class _InventoryScreenState extends State<InventoryScreen> {
   void _showInventoryOverview(BuildContext context) {
     showDialog(
       context: context,
+      barrierDismissible: false,
       builder: (BuildContext context) {
         return  TotalInventoryOverview();
       },

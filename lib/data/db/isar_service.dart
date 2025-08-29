@@ -77,7 +77,7 @@ class IsarService {
   
 
   // check if user is not new 
-  Future<bool> hasTeacher() async {
+  Future<bool> hasUser() async {
     if (_isar == null) {
       await openIsar(); // ensures it's ready
     }
